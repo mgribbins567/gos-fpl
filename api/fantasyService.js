@@ -37,10 +37,16 @@ import fixturesData from "../data/test/fixtures-gameweek-2.json";
 // elements.explain: elements.explain.stats is an array of objects that contain what the player earned points for. E.g. 2 points for minutes
 
 export async function getBootstrapData() {
-  const boostrapRes = await fetch(
+  const bootstrapRes = await fetch(
     "https://fantasy.premierleague.com/api/bootstrap-static/",
   );
-  return await boostrapRes.json();
+  if (!bootstrapRes.ok) {
+    console.error("bootstrap-static upstream failed", {
+      status: bootstrapRes.status,
+      body: (await bootstrapRes.text()).slice(0, 300),
+    });
+  }
+  return await bootstrapRes.json();
   // return testBootstrapData;
 }
 
