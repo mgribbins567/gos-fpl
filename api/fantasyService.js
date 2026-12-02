@@ -41,10 +41,9 @@ export async function getBootstrapData() {
     "https://fantasy.premierleague.com/api/bootstrap-static/",
   );
   if (!bootstrapRes.ok) {
-    console.error("bootstrap-static upstream failed", {
-      status: bootstrapRes.status,
-      body: (await bootstrapRes.text()).slice(0, 300),
-    });
+    throw new Error(
+      `Failed to fetch bootstrap-static: ${bootstrapRes.status} ${(await bootstrapRes.text()).slice(0, 200)}`,
+    );
   }
   return await bootstrapRes.json();
   // return testBootstrapData;
@@ -58,15 +57,15 @@ export async function getLiveData(gameweek) {
   // } else {
   //   return testLiveData3;
   // }
-  try {
-    const liveRes = await fetch(
-      `https://fantasy.premierleague.com/api/event/${gameweek}/live/`,
+  const liveRes = await fetch(
+    `https://fantasy.premierleague.com/api/event/${gameweek}/live/`,
+  );
+  if (!liveRes.ok) {
+    throw new Error(
+      `Failed to fetch live event ${gameweek}: ${liveRes.status} ${(await liveRes.text()).slice(0, 200)}`,
     );
-    return await liveRes.json();
-  } catch (error) {
-    console.error("Error fetching live gameweek data:", error);
-    throw error;
   }
+  return await liveRes.json();
 }
 
 export async function getFixtures(gameweek) {
