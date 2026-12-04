@@ -55,6 +55,23 @@ export default async function handler(req, res) {
   const processed = {};
 
   for (const gameweek of dueGameweeks) {
+    const { data: unfinalized, error: unfinalizedError } = await supabase
+      .from("Gameweek")
+      .select("gameweek")
+      .eq("season_id", gameweek.season_id)
+      .lt("gameweek", gameweek.gameweek)
+      .eq("scores_finalized", false);
+    if (unfinalizedError) {
+      res.status(500).json({ error: unfinalizedError.message });
+      return;
+    }
+    if (unfinalized.length > 0) {
+      processed[gameweek.id] = {
+        skipped: `earlier gameweeks not finalized: ${unfinalized.map((g) => g.gameweek).join(", ")}`,
+      };
+      continue;
+    }
+
     const { data: nextGameweek, error: nextGwError } = await supabase
       .from("Gameweek")
       .select("*")
