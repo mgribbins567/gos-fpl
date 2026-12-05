@@ -36,59 +36,33 @@ import fixturesData from "../data/test/fixtures-gameweek-2.json";
 // elements.stats: Object containing data such as minutes, goals, assists, etc.
 // elements.explain: elements.explain.stats is an array of objects that contain what the player earned points for. E.g. 2 points for minutes
 
-export async function getBootstrapData() {
-  const bootstrapRes = await fetch(
-    "https://fantasy.premierleague.com/api/bootstrap-static/",
-  );
-  if (!bootstrapRes.ok) {
-    throw new Error(
-      `Failed to fetch bootstrap-static: ${bootstrapRes.status} ${(await bootstrapRes.text()).slice(0, 200)}`,
-    );
-  }
-  return await bootstrapRes.json();
-  // return testBootstrapData;
-}
+const FPL_BASE = "https://fantasy.premierleague.com/api";
+const FPL_HEADERS = {
+  "User-Agent": "Mozilla/5.0 (compatible; gosfpl.com)",
+};
 
-export async function getLiveData(gameweek) {
-  // if (gameweek == 1) {
-  //   return testLiveData1;
-  // } else if (gameweek == 2) {
-  //   return testLiveData2;
-  // } else {
-  //   return testLiveData3;
-  // }
-  const liveRes = await fetch(
-    `https://fantasy.premierleague.com/api/event/${gameweek}/live/`,
-  );
-  if (!liveRes.ok) {
-    throw new Error(
-      `Failed to fetch live event ${gameweek}: ${liveRes.status} ${(await liveRes.text()).slice(0, 200)}`,
-    );
-  }
-  return await liveRes.json();
-}
-
-export async function getFixtures(gameweek) {
-  const res = await fetch(
-    `https://fantasy.premierleague.com/api/fixtures/?event=${gameweek}`,
-  );
+async function fplFetch(path) {
+  const res = await fetch(`${FPL_BASE}${path}`, { headers: FPL_HEADERS });
   if (!res.ok) {
     throw new Error(
-      `Failed to fetch fixtures for gameweek ${gameweek}: ${res.status}`,
+      `FPL ${path} failed: ${res.status} ${(await res.text()).slice(0, 200)}`,
     );
   }
   return res.json();
-  // return fixturesData;
 }
 
-export async function getElementSummary(playerId) {
-  const res = await fetch(
-    `https://fantasy.premierleague.com/api/element-summary/${playerId}/`,
-  );
-  if (!res.ok) {
-    throw new Error(
-      `Failed to fetch element-summary ${playerId}: ${res.status}`,
-    );
-  }
-  return res.json();
+export function getBootstrapData() {
+  return fplFetch("/bootstrap-static/");
+}
+
+export function getLiveData(gameweek) {
+  return fplFetch(`/event/${gameweek}/live/`);
+}
+
+export function getFixtures(gameweek) {
+  return fplFetch(`/fixtures/?event=${gameweek}`);
+}
+
+export function getElementSummary(playerId) {
+  return fplFetch(`/element-summary/${playerId}/`);
 }
