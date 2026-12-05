@@ -109,7 +109,7 @@ Congratulations to the winner of the League of Champions: Jesse!
 He defeated Aarushi 39-35 to take our first tournament of the season!
 
 <p class="center-bold">League of Champions - Knockout Stage Matchups</p>
-<img src="/images/season-5/season-5-c-wu/14/knockout-stage-matchups.png" width="600vh" height="auto">
+<img src="/images/season-5/season-5-a-wu/14/knockout-stage-matchups.png" width="600vh" height="auto">
 <br/>
 
 ---
