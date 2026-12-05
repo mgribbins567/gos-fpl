@@ -8,7 +8,7 @@ export default async function handler(req, res) {
   const { gw } = req.query;
   try {
     const data = await getFixtures(gw);
-    res.setHeader("Cache-Control", "s-maxage=60, stale-while-revalidate");
+    res.setHeader("Cache-Control", "s-maxage=300, stale-while-revalidate=600");
     res.status(200).json(data);
   } catch (err) {
     res.status(502).json({ error: err.message });
