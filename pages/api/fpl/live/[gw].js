@@ -12,6 +12,7 @@ export default async function handler(req, res) {
     res.setHeader("Cache-Control", "s-maxage=60, stale-while-revalidate=30");
     return res.status(200).json(liveData);
   } catch (error) {
-    return res.status(405).json({ error: "Method not allowed" });
+    console.error(`live/${gw} failed`, error);
+    return res.status(502).json({ error: error.message });
   }
 }
