@@ -137,7 +137,7 @@ Next week:
 - Delaney vs Morgs
 
 <p class="center-bold">Solstice Slam - Group Stage</p>
-<img src="/images/season-5/season-5-b-wu/15/knockout-stage-matchups.png" width="600vh" height="auto">
+<img src="/images/season-5/season-5-b-wu/15/group-stage.png" width="600vh" height="auto">
 <br/>
 
 ---
