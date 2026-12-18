@@ -142,6 +142,8 @@ Next week:
 
 ---
 
+# Power Rankings
+
 On the bubble (in no order): Angus, Darryan
 Fell off: Alex, JohnM, Cole
 
